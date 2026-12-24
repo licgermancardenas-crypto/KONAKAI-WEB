@@ -61,9 +61,9 @@ const WA_TEXT = {
 /* Platos estrella (con foto). tag: "rec" = Recomendado, "share" = Para compartir.
    price: "" = sin precio publicado. */
 const FEATURED = [
-  { img: "ceviche-carretillero", price: "22.99", tag: "rec",
-    en: ["Ceviche Carretillero", "Our classic ceviche crowned with crispy calamari, sweet potato and Peruvian corn."],
-    es: ["Ceviche Carretillero", "Nuestro ceviche clásico coronado con chicharrón de calamar, camote y choclo."] },
+  { img: "ceviche-carretillero", price: "25.99", from: true, tag: "",
+    en: ["Ceviche Mixto Carretillero", "Our classic ceviche crowned with crispy calamari, sweet potato and Peruvian corn."],
+    es: ["Ceviche Mixto Carretillero", "Nuestro ceviche clásico coronado con chicharrón de calamar, camote y choclo."] },
   { img: "tropikal-konakai", price: "58.99", from: true, tag: "share",
     en: ["Tropikal Konakai", "Causa, jalea mixta, tostones and shrimp chalaca, with a vuelve a la vida cocktail. Pictured: the lobster version (market price)."],
     es: ["Tropikal Konakai", "Causa, jalea mixta, tostones y camarones a la chalaca, con su vuelve a la vida. En la foto: la versión con langosta (precio de mercado)."] },
@@ -73,7 +73,7 @@ const FEATURED = [
   { img: "lomo-saltado", price: "24.99", tag: "rec",
     en: ["Lomo Saltado", "Wok-seared steak with onion, tomato and cilantro in wine and soy sauce, with rice and fries."],
     es: ["Lomo Saltado", "Lomo al wok con cebolla, tomate y culantro en vino y sillao, con arroz y papas fritas."] },
-  { img: "ceviche-afrodisiaco", price: "33.99", tag: "",
+  { img: "ceviche-afrodisiaco-cerca", price: "33.99", tag: "rec",
     en: ["Ceviche Afrodisíaco del Chef", "Corvina, shrimp, mussels, octopus, scallops, calamari and avocado."],
     es: ["Ceviche Afrodisíaco del Chef", "Corvina, camarón, choros, pulpo, conchas, calamar y palta."] },
   { img: "arroz-con-mariscos", price: "24.99", tag: "",

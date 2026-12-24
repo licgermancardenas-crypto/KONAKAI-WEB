@@ -31,7 +31,7 @@ PHOTOS = {
     "arroz-con-mariscos":     P + "5.10.03 PM (1).jpeg",
     "kam-lu-wonton":          P + "4.25.20 PM (3).jpeg",
     "tacacho-cecina-chorizo": P + "4.13.57 PM (6).jpeg",
-    "ceviche-afrodisiaco":    P + "4.16.57 PM (1).jpeg",
+    "ceviche-afrodisiaco-cerca": P + "4.16.57 PM (1).jpeg",
     # nosotros
     "parihuela-noche":        P + "4.25.24 PM (1).jpeg",
     "palta-rellena":          P + "4.25.21 PM (3).jpeg",
@@ -87,6 +87,11 @@ PHOTOS = {
     "ev-coctel":              P + "4.25.24 PM.jpeg",
 }
 
+# Acercamientos: recorte (izq, arriba, der, abajo) como fracción del original
+CROPS = {
+    "ceviche-afrodisiaco-cerca": (0.178, 0.32, 0.853, 0.995),
+}
+
 def fit(im, w):
     if im.width <= w:
         return im.copy()
@@ -102,6 +107,9 @@ def main():
         if only and name not in only:
             continue
         im = ImageOps.exif_transpose(Image.open(src_of(fname))).convert("RGB")
+        if name in CROPS:
+            l, t, r, b = CROPS[name]
+            im = im.crop((round(l * im.width), round(t * im.height), round(r * im.width), round(b * im.height)))
         # srcset por ANCHO: -800, -1400, -2400 (si el original es más angosto, se guarda a su ancho real)
         made = []
         for w in WIDTHS:

@@ -432,7 +432,7 @@ const GLOSSARY = [
 
 /* Fotos de la carta: plato -> foto (miniaturas en la carta completa) */
 const DISH_PHOTOS = {
-  "Ceviche Carretillero": "ceviche-carretillero", "Ceviche Afrodisíaco del Chef": "ceviche-afrodisiaco",
+  "Ceviche Carretillero": "ceviche-carretillero", "Ceviche Afrodisíaco del Chef": "ceviche-afrodisiaco-cerca",
   "Trilogía de Ceviches": "g-trilogia-copas", "Leche de Tigre": "g-leche-tigre", "Causa Acevichada": "g-causa-acevichada",
   "Palta Rellena": "m-palta-rellena", "Anticucho con Rachi": "anticuchos", "Anticucho": "m-anticucho", "Anticucho con Papa a la Huancaína": "m-anticucho-huancaina", "Cau Cau": "m-cau-cau", "Aeropuerto": "m-aeropuerto-pollo", "Special House Wonton Soup": "m-sopa-wonton", "Konakai Special Platter": "m-special-platter", "Criollo": "m-criollo", "Alfajores": "gx-alfajores", "Konakai Frío": "ev-piqueo", "Pulpo Anticuchero": "pulpo-anticuchero",
   "Tropikal Konakai": "tropikal-konakai", "Lomo Saltado": "lomo-saltado", "Ají de Gallina": "g-aji-gallina",
