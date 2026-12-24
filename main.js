@@ -62,8 +62,8 @@ const WA_TEXT = {
    price: "" = sin precio publicado. */
 const FEATURED = [
   { img: "ceviche-carretillero", price: "25.99", from: true, tag: "",
-    en: ["Ceviche Mixto Carretillero", "Our classic ceviche crowned with crispy calamari, sweet potato and Peruvian corn."],
-    es: ["Ceviche Mixto Carretillero", "Nuestro ceviche clásico coronado con chicharrón de calamar, camote y choclo."] },
+    en: ["Ceviche Mixto Carretillero", "Mixed fish and seafood ceviche crowned with crispy calamari, sweet potato and Peruvian corn."],
+    es: ["Ceviche Mixto Carretillero", "Ceviche mixto de pescado y mariscos, coronado con chicharrón de calamar, camote y choclo."] },
   { img: "tropikal-konakai", price: "58.99", from: true, tag: "share",
     en: ["Tropikal Konakai", "Causa, jalea mixta, tostones and shrimp chalaca, with a vuelve a la vida cocktail. Pictured: the lobster version (market price)."],
     es: ["Tropikal Konakai", "Causa, jalea mixta, tostones y camarones a la chalaca, con su vuelve a la vida. En la foto: la versión con langosta (precio de mercado)."] },
