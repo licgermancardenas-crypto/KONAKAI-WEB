@@ -69,6 +69,7 @@ const toSpanish = html => {
     .replace('<meta property="og:locale:alternate" content="es_US">', '<meta property="og:locale:alternate" content="en_US">');
   html = html.replace(/(<([a-z0-9]+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([\s\S]*?)(<\/\2>)/g,
     (all, open, tag, key, inner, close) => ES[key] === undefined ? all : open + ES[key] + close);
+  html = html.replace('alt="Cold seafood platter (piqueo frío)"', 'alt="Piqueo frío"');
   html = html.replace(/placeholder="[^"]*"(\s+data-i18n-ph="([^"]+)")/g, (all, attr, key) => ES[key] ? `placeholder="${ES[key]}"${attr}` : all);
   // enlaces internos a la versión en español (/, /#x, /menu, /events)
   html = html.replace(/href="(\/(?:menu|events)?)(#[^"]*)?"/g, (all, path, hash = "") => enToEs[path] ? `href="${enToEs[path]}${hash}"` : all);

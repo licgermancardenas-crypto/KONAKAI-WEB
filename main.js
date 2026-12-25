@@ -166,6 +166,10 @@ const I18N = {
     "ev.3.t": "Karaoke", "ev.3.p": "Viernes y sábado desde las 9 PM. Comida, rumba y amigos.",
     "ev.4.t": "Festeja tu cumpleaños", "ev.4.p": "Celebra con tu familia y te ayudamos a que sea un día especial.",
     "ev.5.t": "Arma tu evento", "ev.5.p": "Piqueos para compartir, menú a medida y bebidas para tu grupo.",
+    "evv.title": "Míralo tú mismo", "evv.hint": "Toca un video para verlo con sonido",
+    "evv.1.t": "Catering", "evv.1.p": "Tu mesa, lista para impresionar",
+    "evv.2.t": "Fiestas temáticas", "evv.2.p": "Nuestra noche de Halloween en Konakai",
+    "evv.3.t": "Pulpo Anticuchero", "evv.3.p": "Directo de la parrilla",
     "ev.cta.t": "Te asesoramos en directo", "ev.cta.p": "Cuéntanos qué tienes en mente y te respondemos por WhatsApp con opciones y precios.",
     "ev.cta.pick": "¿Qué quieres celebrar?", "ev.cta.btn": "Hablar con un asesor",
     "order.title": "¿Lo quieres en casa?", "order.sub": "Pide para llevar sin comisiones por WhatsApp, o delivery por Uber Eats.",
@@ -600,8 +604,36 @@ document.addEventListener("click", e => {
   $("img", lb).alt = $(".lb-cap", lb).textContent = dishName(z.dataset.zoom);
   lb.showModal();
 });
-$(".lb-close").addEventListener("click", () => lb.close());
+$(".lb-close", lb).addEventListener("click", () => lb.close());
 lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+
+/* Videos de eventos: en silencio mientras están en pantalla; al tocar se abren con sonido */
+(() => {
+  const cards = $$(".evv"), dlg = $("#vlightbox");
+  if (!cards.length || !dlg) return;
+  const big = $("video", dlg), visible = new Set();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+  const sync = () => cards.forEach(c => {
+    const v = $("video", c);
+    if (visible.has(c) && !dlg.open && !document.hidden) { v.muted = true; v.play().catch(() => {}); } else v.pause();
+  });
+  if (!still) {
+    cards.forEach(c => $("video", c).addEventListener("playing", () => c.classList.add("on")));
+    const vio = new IntersectionObserver(es => {
+      es.forEach(e => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target))); sync();
+    }, { threshold: 0.5 });
+    cards.forEach(c => vio.observe(c));
+    document.addEventListener("visibilitychange", sync);
+  }
+  cards.forEach(c => c.addEventListener("click", () => {
+    big.poster = `/img/${c.dataset.video}.webp`; big.src = `/img/${c.dataset.video}.mp4`;
+    $(".lb-cap", dlg).textContent = $("strong", c).textContent;
+    dlg.showModal(); sync(); big.play().catch(() => {});
+  }));
+  dlg.addEventListener("close", () => { big.pause(); sync(); });
+  $(".lb-close", dlg).addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+})();
 
 const nav = $(".nav");
 const onScroll = () => nav.classList.toggle("scrolled", scrollY > 40);
