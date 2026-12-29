@@ -32,6 +32,8 @@ PHOTOS = {
     "kam-lu-wonton":          P + "4.25.20 PM (3).jpeg",
     "tacacho-cecina-chorizo": P + "4.13.57 PM (6).jpeg",
     "ceviche-afrodisiaco-cerca": P + "4.16.57 PM (1).jpeg",
+    # "Our Menu" (portada)
+    "menu-trilogia-copas":    "@WhatsApp Image 2026-12-24 at 4.12.42 PM.jpeg",
     # nosotros
     "parihuela-noche":        P + "4.25.24 PM (1).jpeg",
     "palta-rellena":          P + "4.25.21 PM (3).jpeg",
@@ -89,6 +91,7 @@ PHOTOS = {
 
 # Acercamientos: recorte (izq, arriba, der, abajo) como fracción del original
 CROPS = {
+    "menu-trilogia-copas": (0, 0.325, 1, 0.8875),   # 4:3
     "ceviche-afrodisiaco-cerca": (0.178, 0.32, 0.853, 0.995),
 }
 
